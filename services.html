@@ -1,0 +1,647 @@
+<!DOCTYPE html><html lang="he" dir="rtl" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>השירותים שלנו — edutech Learning Game Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-plum': '#533946',
+        'warm-sand': '#E6D1B4',
+        'scientific-teal': '#2E9CA0',
+        'amber-gold': '#EFA00F',
+        'light-surface': '#E6D1B4',
+        'light-on-surface': '#533946',
+        'light-primary': '#EFA00F',
+        'light-on-primary': '#533946',
+        'light-secondary': '#533946',
+        'light-on-secondary': '#E6D1B4',
+        'dark-surface': '#533946',
+        'dark-on-surface': '#E6D1B4',
+        'dark-primary': '#EFA00F',
+        'dark-on-primary': '#533946',
+        'dark-secondary': '#E6D1B4',
+        'dark-on-secondary': '#533946',
+      },
+      borderRadius: {
+        'DEFAULT': '16px',
+        'input': '16px',
+        'card': '28px',
+        'media': '32px',
+        'banner': '36px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '8px',
+        'gutter-sm': '16px',
+        'gutter-md': '24px',
+        'gutter-lg': '32px',
+        'gutter-xl': '48px',
+        'section-sm': '64px',
+        'section-md': '96px',
+        'section-lg': '120px',
+        'page-margin': '240px',
+      },
+      fontFamily: {
+        'display': ['"Heebo"', 'sans-serif'],
+        'headline': ['"Heebo"', 'sans-serif'],
+        'eyebrow': ['"Heebo"', 'sans-serif'],
+        'body': ['"Heebo"', 'sans-serif'],
+        'label': ['"Heebo"', 'sans-serif'],
+        'watermark': ['"Heebo"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['84px', { lineHeight: '91px', letterSpacing: '-1.68px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.64px', fontWeight: '800' }],
+        'headline-lg': ['64px', { lineHeight: '72px', letterSpacing: '-0.96px', fontWeight: '800' }],
+        'headline-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.45px', fontWeight: '800' }],
+        'headline-md': ['48px', { lineHeight: '57px', letterSpacing: '-0.48px', fontWeight: '700' }],
+        'headline-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.28px', fontWeight: '700' }],
+        'headline-sm': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'eyebrow': ['18px', { lineHeight: '25px', letterSpacing: '0.72px', fontWeight: '500' }],
+        'body-lg': ['24px', { lineHeight: '37px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['18px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['17px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.14px', fontWeight: '400' }],
+        'watermark': ['220px', { lineHeight: '209px', letterSpacing: '13.2px', fontWeight: '900' }],
+        'watermark-mobile': ['32px', { lineHeight: '32px', letterSpacing: '1.92px', fontWeight: '900' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '380ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .stage-card-enter {
+      animation: stageCardReveal 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes stageCardReveal {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .stage-object {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease, opacity 0.35s ease;
+    }
+    .stage-object.is-active {
+      transform: translate(-50%, -50%) scale(1.16);
+      filter: drop-shadow(0 0 16px rgba(239, 160, 15, 0.75));
+      opacity: 1;
+    }
+    .stage-object:not(.is-active) {
+      transform: translate(-50%, -50%) scale(1);
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+      opacity: 0.85;
+    }
+    @keyframes scrollWheel {
+      0% { transform: translateY(0); opacity: 1; }
+      65% { transform: translateY(7px); opacity: 0.25; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes scrollCueBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(4px); }
+    }
+    .scroll-mouse-wheel {
+      animation: scrollWheel 1.6s ease-in-out infinite;
+    }
+    .scroll-cue-bounce {
+      animation: scrollCueBounce 1.6s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce), (max-height: 620px) {
+      #process-track { height: auto !important; min-height: 0 !important; }
+      #process-sticky { position: static !important; height: auto !important; }
+      #process-active-card-wrap { display: none !important; }
+      #process-static-list { display: flex !important; }
+      #process-scroll-cue { display: none !important; }
+      .stage-card-enter { animation: none !important; }
+      .stage-object { transition: none !important; }
+      .scroll-mouse-wheel, .scroll-cue-bounce { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-scientific-teal selection:text-deep-plum overflow-x-clip">
+
+  <div class="min-h-[1024px] flex flex-col bg-light-surface dark:bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-50 w-full h-[88px] bg-light-secondary/95 dark:bg-dark-surface/90 backdrop-blur-xl border-b border-warm-sand/15">
+      <div class="max-w-[1440px] mx-auto h-full px-gutter-md lg:px-gutter-xl flex items-center justify-between gap-gutter-lg">
+        <nav aria-label="ניווט ראשי" class="flex items-center gap-gutter-lg overflow-x-auto">
+          <a href="index.html" class="py-2 font-label text-label-lg text-warm-sand/85 transition-colors duration-state-change ease-state-change hover:text-scientific-teal shrink-0">
+            <span data-design-text-token="label-lg">בית</span>
+          </a>
+          <a href="about.html" class="py-2 font-label text-label-lg text-warm-sand/85 transition-colors duration-state-change ease-state-change hover:text-scientific-teal shrink-0">
+            <span data-design-text-token="label-lg">אודות</span>
+          </a>
+          <a href="#services-hero" class="relative py-2 font-label text-label-lg text-warm-sand transition-colors duration-state-change ease-state-change hover:text-scientific-teal shrink-0">
+            <span data-design-text-token="label-lg">השירותים שלנו</span>
+            <span class="absolute bottom-0 right-0 left-0 h-1 rounded-full bg-amber-gold"></span>
+          </a>
+          <a href="team.html" class="py-2 font-label text-label-lg text-warm-sand/85 transition-colors duration-state-change ease-state-change hover:text-scientific-teal shrink-0">
+            <span data-design-text-token="label-lg">הכירו את הצוות</span>
+          </a>
+          <a href="projects.html" class="py-2 font-label text-label-lg text-warm-sand/85 transition-colors duration-state-change ease-state-change hover:text-scientific-teal shrink-0">
+            <span data-design-text-token="label-lg">פרויקטים</span>
+          </a>
+          <a href="contact.html" class="py-2 font-label text-label-lg text-warm-sand/85 transition-colors duration-state-change ease-state-change hover:text-scientific-teal shrink-0">
+            <span data-design-text-token="label-lg">יצירת קשר</span>
+          </a>
+        </nav>
+
+        <a href="index.html" class="inline-flex items-center text-warm-sand shrink-0">
+          <img src="images/logo.svg" alt="edutech — LEARNING GAME STUDIO" class="h-[52px] w-auto block">
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Section 1: Services Hero -->
+      <section id="services-hero" class="w-full max-w-[1920px] mx-auto min-h-[1080px] flex items-center py-12 bg-deep-plum">
+        <div class="max-w-[1440px] mx-auto w-full px-gutter-md lg:px-gutter-xl flex flex-col items-center text-center gap-gutter-xl">
+          <div class="w-full max-w-4xl flex justify-center">
+            <img src="images/services-hero.png" alt="פיתוח משחקי למידה מדעיים מותאמים לתוכנית הלימודים" class="w-full max-h-[500px] object-contain">
+          </div>
+          <div class="flex flex-col items-center gap-gutter-md max-w-4xl">
+            <span class="font-eyebrow text-eyebrow text-amber-gold" data-design-text-token="eyebrow">השירותים שלנו</span>
+            <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-warm-sand text-balance" data-design-text-token="headline-lg">
+              אתם מביאים את הידע. אנחנו מכניסים אותו למשחק.
+            </h1>
+            <p class="font-body text-body-lg text-warm-sand/85 max-w-3xl text-pretty" data-design-text-token="body-lg">
+              אנחנו מפתחים משחקי למידה דיגיטליים בתחומי המדעים, המותאמים למטרות הלמידה, לתוכנית הלימודים ולצרכים הייחודיים של בית הספר.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Wireframe Game Categories + Interactive Game Examples -->
+      <section id="categories" class="w-full max-w-[1920px] mx-auto min-h-[1080px] flex items-center py-16 bg-deep-plum border-y border-warm-sand/15">
+        <div class="max-w-[1440px] mx-auto w-full px-gutter-md lg:px-gutter-xl flex flex-col gap-gutter-xl">
+
+          <div class="flex flex-col items-center text-center gap-gutter-sm">
+            <h2 class="font-headline text-headline-md-mobile md:text-headline-md text-warm-sand text-balance" data-design-text-token="headline-md">
+              לא עוד שיעור. <span class="text-amber-gold">חוויה שנשארת.</span>
+            </h2>
+            <p class="font-body text-body-lg text-warm-sand/85 max-w-2xl text-pretty" data-design-text-token="body-lg">
+              משחקים בהתאמה לנושא הנלמד ולגיל התלמידים. לחצו על כל קטגוריה כדי לראות דוגמה מהסטודיו:
+            </p>
+          </div>
+
+          <!-- 4 Clickable Game Category Cards with Custom Icons Above Headings (Exact Wireframe RTL Order) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+            <button type="button" data-cat="thinking" class="cat-card text-center items-center justify-start h-full bg-warm-sand/[0.06] rounded-card p-gutter-lg border-2 border-amber-gold flex flex-col gap-gutter-md transition-all duration-surface-enter ease-surface-enter hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-scientific-teal cursor-pointer">
+              <div class="w-32 h-32 flex items-center justify-center shrink-0">
+                <img src="images/services-thinking-challenges.png" alt="אתגרי חשיבה — חלקי פאזל" class="w-full h-full object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.35)]">
+              </div>
+              <div class="flex flex-col items-center gap-2 w-full">
+                <h3 class="font-headline text-headline-sm text-warm-sand min-h-[72px] flex items-center justify-center" data-design-text-token="headline-sm">אתגרי חשיבה</h3>
+                <p class="font-body text-body-md text-warm-sand/85 min-h-[52px]" data-design-text-token="body-md">מיישמים מושגים בפתרון בעיות.</p>
+              </div>
+            </button>
+
+            <button type="button" data-cat="escape" class="cat-card text-center items-center justify-start h-full bg-warm-sand/[0.06] rounded-card p-gutter-lg border border-warm-sand/20 flex flex-col gap-gutter-md transition-all duration-surface-enter ease-surface-enter hover:border-scientific-teal hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-scientific-teal cursor-pointer">
+              <div class="w-32 h-32 flex items-center justify-center shrink-0">
+                <img src="images/services-escape-rooms.png" alt="חדרי בריחה — מפתח ומנעול" class="w-full h-full object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.35)]">
+              </div>
+              <div class="flex flex-col items-center gap-2 w-full">
+                <h3 class="font-headline text-headline-sm text-warm-sand min-h-[72px] flex items-center justify-center" data-design-text-token="headline-sm">חדרי בריחה</h3>
+                <p class="font-body text-body-md text-warm-sand/85 min-h-[52px]" data-design-text-token="body-md">פותרים חידות בעזרת ידע מדעי.</p>
+              </div>
+            </button>
+
+            <button type="button" data-cat="simulation" class="cat-card text-center items-center justify-start h-full bg-warm-sand/[0.06] rounded-card p-gutter-lg border border-warm-sand/20 flex flex-col gap-gutter-md transition-all duration-surface-enter ease-surface-enter hover:border-scientific-teal hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-scientific-teal cursor-pointer">
+              <div class="w-32 h-32 flex items-center justify-center shrink-0">
+                <img src="images/services-simulations.png" alt="סימולציות מדעיות — בקבוק מעבדה" class="w-full h-full object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.35)]">
+              </div>
+              <div class="flex flex-col items-center gap-2 w-full">
+                <h3 class="font-headline text-headline-sm text-warm-sand min-h-[72px] flex items-center justify-center" data-design-text-token="headline-sm">סימולציות מדעיות</h3>
+                <p class="font-body text-body-md text-warm-sand/85 min-h-[52px]" data-design-text-token="body-md">חוקרים תופעות בסביבה וירטואלית.</p>
+              </div>
+            </button>
+
+            <button type="button" data-cat="exploration" class="cat-card text-center items-center justify-start h-full bg-warm-sand/[0.06] rounded-card p-gutter-lg border border-warm-sand/20 flex flex-col gap-gutter-md transition-all duration-surface-enter ease-surface-enter hover:border-scientific-teal hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-scientific-teal cursor-pointer">
+              <div class="w-32 h-32 flex items-center justify-center shrink-0">
+                <img src="images/services-discovery-games.png" alt="משחקי חקר וגילוי — מצפן" class="w-full h-full object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.35)]">
+              </div>
+              <div class="flex flex-col items-center gap-2 w-full">
+                <h3 class="font-headline text-headline-sm text-warm-sand min-h-[72px] flex items-center justify-center" data-design-text-token="headline-sm">משחקי חקר וגילוי</h3>
+                <p class="font-body text-body-md text-warm-sand/85 min-h-[52px]" data-design-text-token="body-md">לומדים דרך משימות והתנסות.</p>
+              </div>
+            </button>
+          </div>
+
+          <!-- Revealed Category Example Panel -->
+          <div id="cat-preview-panel" class="rounded-banner bg-deep-plum border border-warm-sand/25 p-gutter-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-md shadow-[0_16px_40px_rgba(83,57,70,0.35)]">
+            <div class="flex flex-col gap-1">
+              <span id="cat-preview-eyebrow" class="font-eyebrow text-eyebrow text-amber-gold" data-design-text-token="eyebrow">דוגמה נבחרת · אתגרי חשיבה</span>
+              <h3 id="cat-preview-title" class="font-headline text-headline-sm text-warm-sand" data-design-text-token="headline-sm">GRAVITY OFF — שוברים את כוח הכבידה</h3>
+              <p id="cat-preview-desc" class="font-body text-body-md text-warm-sand/85" data-design-text-token="body-md">תלמידים מתכננים מסלולים, משנים מסות וכיווני כוחות כדי לפתור חידות פיזיקליות.</p>
+            </div>
+            <a id="cat-preview-link" href="projects.html#gravity-off" class="inline-flex items-center gap-2 rounded-full bg-amber-gold text-deep-plum px-6 py-3 font-label text-label-sm shrink-0 hover:bg-scientific-teal transition-colors">
+              <span data-design-text-token="label-sm">צפו בפרויקט</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Vertical 2.5D Game-Level Development Roadmap -->
+      <section id="process" class="w-full max-w-[1920px] mx-auto py-8 lg:py-10 bg-deep-plum">
+        <div class="max-w-[1440px] mx-auto w-full px-gutter-md lg:px-gutter-xl flex flex-col gap-4 lg:gap-6">
+          <div class="flex flex-col items-center text-center gap-2 lg:gap-gutter-sm">
+            <h2 class="font-headline text-headline-md-mobile md:text-headline-md text-warm-sand" data-design-text-token="headline-md">
+              ככה נולדת תגלית.
+            </h2>
+            <p class="font-body text-body-lg text-warm-sand/85" data-design-text-token="body-lg">
+              מהרעיון הראשוני ועד למשחק מוכן לכיתה
+            </p>
+            <!-- Animated Mouse Scroll Indicator -->
+            <div id="process-scroll-cue" class="mt-2 inline-flex items-center gap-3 rounded-full bg-deep-plum border border-amber-gold/50 px-4 py-2 shadow-[0_6px_20px_rgba(239,160,15,0.14)]">
+              <span class="relative inline-flex items-center justify-center w-6 h-10 rounded-full border-2 border-amber-gold shrink-0" aria-hidden="true">
+                <span class="scroll-mouse-wheel w-1 h-2 rounded-full bg-amber-gold -mt-2.5"></span>
+              </span>
+              <span class="font-label text-label-sm text-warm-sand" data-design-text-token="label-sm">גללו למטה כדי לגלות את השלבים</span>
+            </div>
+          </div>
+
+          <!-- Scroll-Driven Storytelling Track -->
+          <div id="process-track" class="relative w-full min-h-[1500px] lg:min-h-[1750px]">
+            <div id="process-sticky" class="sticky top-[88px] min-h-[calc(1024px-88px)] lg:h-[calc(1024px-88px)] lg:min-h-[540px] flex items-start lg:items-center py-2 lg:py-3" data-stitch-vh="min-h-[calc(1024px-88px)]===min-h-[calc(100vh-88px)]|||lg:h-[calc(1024px-88px)]===lg:h-[calc(100vh-88px)]">
+              <div id="roadmap-container" class="w-full grid grid-cols-1 lg:grid-cols-12 items-center gap-3 lg:gap-8">
+
+                <!-- RTL Right: Prominent Island Map + SVG Trajectory + Stage Objects + Frankie (7 cols) -->
+                <div class="lg:col-span-7 flex justify-center">
+                  <div id="map-stage" class="relative mx-auto aspect-[589/1007] w-[min(62vw,240px)] sm:w-[min(52vw,280px)] lg:w-auto lg:h-[min(880px,800px)] max-w-full select-none" data-stitch-vh="lg:h-[min(880px,800px)]===lg:h-[min(86vh,800px)]">
+                    <img src="images/services-process-map.png" alt="מפת האיים של תהליך הפיתוח" class="w-full h-full object-contain block pointer-events-none">
+
+                    <!-- Aligned Trajectory SVG (589x1007) -->
+                    <svg viewBox="0 0 589 1007" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
+                      <path id="frankie-route" d="M 229 186 C 211 231 376 228 400 280 C 435 336 259 322 270 394 C 274 440 367 443 363 483 C 357 528 244 533 193 594 C 147 650 155 668 226 688 C 302 706 342 718 337 765 C 334 796 307 818 259 841" fill="none" stroke="#EFA00F" stroke-opacity="0.45" stroke-width="4" stroke-dasharray="8 8" stroke-linecap="round"></path>
+                    </svg>
+
+                    <!-- Stage Objects near Checkpoints -->
+                    <img src="images/services-step-research.png" alt="אפיון" data-obj="0" class="stage-object is-active absolute w-[15%] h-auto pointer-events-none" style="left: 83%; top: 27.5%;">
+                    <img src="images/services-step-concept.png" alt="פיתוח קונספט" data-obj="1" class="stage-object absolute w-[15%] h-auto pointer-events-none" style="left: 30%; top: 47%;">
+                    <img src="images/services-step-design.png" alt="עיצוב" data-obj="2" class="stage-object absolute w-[15%] h-auto pointer-events-none" style="left: 48%; top: 64%;">
+                    <img src="images/services-step-treasure.png" alt="פיתוח ובדיקות — אוצר" data-obj="3" class="stage-object absolute w-[17%] h-auto pointer-events-none" style="left: 44.5%; top: 81%;">
+
+                    <!-- Frankie Character (single running pose, upright, feet anchored at bottom-center) -->
+                    <img id="frankie-sprite" src="images/services-frankie-path.png" alt="פרנקי מתקדם לאורך המסלול" class="absolute w-[14%] h-auto pointer-events-none z-10" style="left: 38.879%; top: 18.471%; transform: translate(-50%, -100%);">
+                  </div>
+                </div>
+
+                <!-- RTL Left: Active Stage Information Card (5 cols) -->
+                <div class="lg:col-span-5 flex flex-col gap-3 lg:gap-4">
+                  <div id="process-active-card-wrap" class="flex flex-col gap-3 lg:gap-4">
+                    <!-- Stage Number Indicators -->
+                    <div class="flex items-center gap-2 lg:gap-3" aria-label="שלבי המסלול">
+                      <span data-pill="0" class="stage-pill inline-flex items-center justify-center w-8 h-8 lg:w-10 lg:h-10 rounded-full bg-amber-gold text-deep-plum font-headline text-body-md transition-colors duration-state-change" data-design-text-token="body-md">01</span>
+                      <span class="h-0.5 flex-1 bg-warm-sand/20" aria-hidden="true"></span>
+                      <span data-pill="1" class="stage-pill inline-flex items-center justify-center w-8 h-8 lg:w-10 lg:h-10 rounded-full bg-deep-plum border border-warm-sand/25 text-warm-sand/75 font-headline text-body-md transition-colors duration-state-change" data-design-text-token="body-md">02</span>
+                      <span class="h-0.5 flex-1 bg-warm-sand/20" aria-hidden="true"></span>
+                      <span data-pill="2" class="stage-pill inline-flex items-center justify-center w-8 h-8 lg:w-10 lg:h-10 rounded-full bg-deep-plum border border-warm-sand/25 text-warm-sand/75 font-headline text-body-md transition-colors duration-state-change" data-design-text-token="body-md">03</span>
+                      <span class="h-0.5 flex-1 bg-warm-sand/20" aria-hidden="true"></span>
+                      <span data-pill="3" class="stage-pill inline-flex items-center justify-center w-8 h-8 lg:w-10 lg:h-10 rounded-full bg-deep-plum border border-warm-sand/25 text-warm-sand/75 font-headline text-body-md transition-colors duration-state-change" data-design-text-token="body-md">04</span>
+                    </div>
+
+                    <!-- Single Active Information Card -->
+                    <article id="process-card" class="rounded-banner bg-deep-plum border-2 border-amber-gold p-4 lg:p-8 flex flex-col gap-2 lg:gap-4 shadow-[0_20px_50px_rgba(239,160,15,0.12)] stage-card-enter">
+                      <div class="flex items-center gap-3">
+                        <span id="stage-card-num" class="inline-flex items-center justify-center w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-amber-gold text-deep-plum font-headline text-headline-sm shrink-0" data-design-text-token="headline-sm">01</span>
+                        <div class="flex flex-col">
+                          <span id="stage-detail-eyebrow" class="font-eyebrow text-eyebrow text-amber-gold" data-design-text-token="eyebrow">תוצרי שלב 01</span>
+                          <h3 id="stage-card-heading" class="font-headline text-headline-md-mobile md:text-headline-md text-warm-sand" data-design-text-token="headline-md">אפיון</h3>
+                        </div>
+                      </div>
+
+                      <h4 id="stage-detail-title" class="font-headline text-headline-sm text-amber-gold" data-design-text-token="headline-sm">אפיון פדגוגי ומשחקי</h4>
+                      <p id="stage-detail-desc" class="font-body text-body-md text-warm-sand/90" data-design-text-token="body-md">מכירים את הצרכים ואת מטרות הלמידה. מגדירים את שכבת הגיל, מטרות תוכנית הלימודים, משך השיעור והאתגרים המרכזיים של התלמידים.</p>
+                      <ul id="stage-detail-list" class="flex flex-col gap-1 lg:gap-2 pt-2 lg:pt-3 border-t border-warm-sand/15 font-body text-body-md text-warm-sand/90"><li>• מסמך מטרות למידה ותוכנית לימודים</li><li>• התאמה למכשירי הכיתה (מחשב / טאבלט)</li><li>• הגדרת מדדי הצלחה למורה</li></ul>
+                    </article>
+                  </div>
+
+                  <!-- Reduced-Motion & Short-Viewport Fallback: All 4 Readable Stages -->
+                  <div id="process-static-list" class="hidden flex-col gap-4">
+                    <article class="rounded-card bg-deep-plum border border-warm-sand/25 p-6 flex flex-col gap-2">
+                      <div class="flex items-center gap-3">
+                        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-amber-gold text-deep-plum font-headline text-body-md shrink-0" data-design-text-token="body-md">01</span>
+                        <h3 class="font-headline text-headline-sm text-warm-sand" data-design-text-token="headline-sm">אפיון — אפיון פדגוגי ומשחקי</h3>
+                      </div>
+                      <p class="font-body text-body-md text-warm-sand/85" data-design-text-token="body-md">מכירים את הצרכים ואת מטרות הלמידה. מגדירים את שכבת הגיל, מטרות תוכנית הלימודים, משך השיעור והאתגרים המרכזיים של התלמידים.</p>
+                      <ul class="flex flex-col gap-1 pt-2 border-t border-warm-sand/15 font-body text-body-md text-warm-sand/90">
+                        <li>• מסמך מטרות למידה ותוכנית לימודים</li>
+                        <li>• התאמה למכשירי הכיתה (מחשב / טאבלט)</li>
+                        <li>• הגדרת מדדי הצלחה למורה</li>
+                      </ul>
+                    </article>
+                    <article class="rounded-card bg-deep-plum border border-warm-sand/25 p-6 flex flex-col gap-2">
+                      <div class="flex items-center gap-3">
+                        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-amber-gold text-deep-plum font-headline text-body-md shrink-0" data-design-text-token="body-md">02</span>
+                        <h3 class="font-headline text-headline-sm text-warm-sand" data-design-text-token="headline-sm">פיתוח קונספט — פיתוח קונספט ומכניקת משחק</h3>
+                      </div>
+                      <p class="font-body text-body-md text-warm-sand/85" data-design-text-token="body-md">הופכים תוכן מדעי לרעיון משחקי. מתרגמים מושגים מדעיים למכניקות משחק ברורות, אתגרים מדורגים ומשוב מיידי.</p>
+                      <ul class="flex flex-col gap-1 pt-2 border-t border-warm-sand/15 font-body text-body-md text-warm-sand/90">
+                        <li>• לופ משחקיות מרכזי (Core Loop)</li>
+                        <li>• תרחישי אתגרים ורמות קושי</li>
+                        <li>• אב-טיפוס אינטראקטיבי לבדיקה</li>
+                      </ul>
+                    </article>
+                    <article class="rounded-card bg-deep-plum border border-warm-sand/25 p-6 flex flex-col gap-2">
+                      <div class="flex items-center gap-3">
+                        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-amber-gold text-deep-plum font-headline text-body-md shrink-0" data-design-text-token="body-md">03</span>
+                        <h3 class="font-headline text-headline-sm text-warm-sand" data-design-text-token="headline-sm">עיצוב — עיצוב עולם וממשק משתמש</h3>
+                      </div>
+                      <p class="font-body text-body-md text-warm-sand/85" data-design-text-token="body-md">יוצרים עולם חזותי וחוויית משתמש. בונים שפה חזותית נגישה, דמויות מדעיות, אנימציות ברורות וממשק מותאם לכיתה.</p>
+                      <ul class="flex flex-col gap-1 pt-2 border-t border-warm-sand/15 font-body text-body-md text-warm-sand/90">
+                        <li>• איורים, דמויות וסביבות 2.5D</li>
+                        <li>• ממשק RTL ברור ונגיש לתלמידים</li>
+                        <li>• בדיקות נוחות שימוש</li>
+                      </ul>
+                    </article>
+                    <article class="rounded-card bg-deep-plum border border-warm-sand/25 p-6 flex flex-col gap-2">
+                      <div class="flex items-center gap-3">
+                        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-amber-gold text-deep-plum font-headline text-body-md shrink-0" data-design-text-token="body-md">04</span>
+                        <h3 class="font-headline text-headline-sm text-warm-sand" data-design-text-token="headline-sm">פיתוח ובדיקות — פיתוח, בדיקות והטמעה בכיתה</h3>
+                      </div>
+                      <p class="font-body text-body-md text-warm-sand/85" data-design-text-token="body-md">הופכים את הרעיון למשחק אינטראקטיבי. כותבים קוד נקי ומהיר, מוודאים נגישות מלאה ומכינים מדריך קצר למורה.</p>
+                      <ul class="flex flex-col gap-1 pt-2 border-t border-warm-sand/15 font-body text-body-md text-warm-sand/90">
+                        <li>• משחק דפדפן מהיר ללא צורך בהתקנה</li>
+                        <li>• בדיקות נגישות, מקלדת ומגע</li>
+                        <li>• מדריך הפעלה קצר לשיעור</li>
+                      </ul>
+                    </article>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- Closing CTA Banner -->
+          <div class="rounded-banner bg-deep-plum border-2 border-amber-gold/50 p-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+            <h2 class="font-headline text-headline-md-mobile md:text-headline-md text-warm-sand text-balance" data-design-text-token="headline-md">
+              השיעור הבא שלכם יכול להיות הרפתקה.
+            </h2>
+            <p class="font-body text-body-lg text-warm-sand/85 max-w-2xl" data-design-text-token="body-lg">
+              יש לכם נושא מדעי שתרצו להפוך למשחק? בואו ניצור אותו יחד.
+            </p>
+            <a href="contact.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-9 py-4 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-scientific-teal focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-scientific-teal/30">
+              <span data-design-text-token="label-lg">בואו נתחיל</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Global Footer -->
+    <footer class="w-full bg-deep-plum border-t border-warm-sand/15 py-gutter-xl">
+      <div class="max-w-[1440px] mx-auto px-gutter-md lg:px-gutter-xl grid grid-cols-1 md:grid-cols-[auto_1fr_auto] items-center gap-gutter-lg text-warm-sand">
+        <div class="flex justify-start">
+          <a href="index.html" class="inline-flex items-center shrink-0">
+            <img src="images/logo.svg" alt="edutech — LEARNING GAME STUDIO" class="h-[52px] w-auto block">
+          </a>
+        </div>
+        <div class="flex flex-col items-center text-center gap-gutter-xs">
+          <p class="font-body text-body-md text-warm-sand" data-design-text-token="body-md">סקרנות היא רק ההתחלה.</p>
+          <nav aria-label="ניווט תחתון" class="flex flex-wrap md:flex-nowrap md:whitespace-nowrap items-center justify-center gap-gutter-xs font-label text-label-sm text-warm-sand/85">
+            <a href="index.html" class="hover:text-scientific-teal transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">בית</a>
+            <span aria-hidden="true">·</span>
+            <a href="about.html" class="hover:text-scientific-teal transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">אודות</a>
+            <span aria-hidden="true">·</span>
+            <a href="services.html" class="hover:text-scientific-teal transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">השירותים שלנו</a>
+            <span aria-hidden="true">·</span>
+            <a href="team.html" class="hover:text-scientific-teal transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">הכירו את הצוות</a>
+            <span aria-hidden="true">·</span>
+            <a href="projects.html" class="hover:text-scientific-teal transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">פרויקטים</a>
+            <span aria-hidden="true">·</span>
+            <a href="contact.html" class="hover:text-scientific-teal transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">יצירת קשר</a>
+          </nav>
+          <span class="font-label text-label-sm text-warm-sand/80" data-design-text-token="label-sm">© 2026 edutech</span>
+        </div>
+        <div class="flex items-center justify-end gap-gutter-sm">
+          <a href="#instagram" aria-label="Instagram" class="inline-flex items-center justify-center w-7 h-7 transition-transform duration-state-change ease-state-change hover:scale-110">
+            <img src="images/icon-instagram.svg" alt="Instagram" class="w-7 h-7 object-contain block">
+          </a>
+          <a href="#facebook" aria-label="Facebook" class="inline-flex items-center justify-center w-7 h-7 transition-transform duration-state-change ease-state-change hover:scale-110">
+            <img src="images/icon-facebook.svg" alt="Facebook" class="w-7 h-7 object-contain block">
+          </a>
+          <a href="#linkedin" aria-label="LinkedIn" class="inline-flex items-center justify-center w-7 h-7 transition-transform duration-state-change ease-state-change hover:scale-110">
+            <img src="images/icon-linkedin.svg" alt="LinkedIn" class="w-7 h-7 object-contain block">
+          </a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      // 1. Clickable Game Categories
+      const catData = {
+        thinking: {
+          eyebrow: 'דוגמה נבחרת · אתגרי חשיבה',
+          title: 'GRAVITY OFF — שוברים את כוח הכבידה',
+          desc: 'תלמידים מתכננים מסלולים, משנים מסות וכיווני כוחות כדי לפתור חידות פיזיקליות.',
+          link: 'projects.html#gravity-off'
+        },
+        escape: {
+          eyebrow: 'דוגמה נבחרת · חדרי בריחה',
+          title: 'LAB X — תעלומת המעבדה',
+          desc: 'פתרון תעלומות כימיות בזמן קצוב באמצעות זיהוי חומרים, ניסויים ורמזים מדעיים.',
+          link: 'projects.html#lab-x'
+        },
+        simulation: {
+          eyebrow: 'דוגמה נבחרת · סימולציות מדעיות',
+          title: 'CURRENT — סוגרים מעגל',
+          desc: 'בניית מעגלים חשמליים בטוחים, בדיקת מוליכים ומבודדים והבנת זרם ואנרגיה.',
+          link: 'projects.html#current'
+        },
+        exploration: {
+          eyebrow: 'דוגמה נבחרת · משחקי חקר וגילוי',
+          title: 'ORBIT — מעבר לכדור הארץ',
+          desc: 'משימות חקר בין כוכבי הלכת לגילוי תכונות אטמוספרה, כבידה ומסלולים.',
+          link: 'projects.html#orbit'
+        }
+      };
+
+      const catCards = Array.from(document.querySelectorAll('.cat-card'));
+      catCards.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-cat');
+          const info = catData[key];
+          if (!info) return;
+          catCards.forEach((c) => {
+            c.classList.remove('border-2', 'border-amber-gold');
+            c.classList.add('border', 'border-warm-sand/20');
+          });
+          btn.classList.remove('border', 'border-warm-sand/20');
+          btn.classList.add('border-2', 'border-amber-gold');
+          document.getElementById('cat-preview-eyebrow').textContent = info.eyebrow;
+          document.getElementById('cat-preview-title').textContent = info.title;
+          document.getElementById('cat-preview-desc').textContent = info.desc;
+          document.getElementById('cat-preview-link').href = info.link;
+        });
+      });
+
+      // 2. Scroll-Driven Island Journey Controller
+      const stagesData = [
+        {
+          num: '01',
+          eyebrow: 'תוצרי שלב 01',
+          heading: 'אפיון',
+          title: 'אפיון פדגוגי ומשחקי',
+          desc: 'מכירים את הצרכים ואת מטרות הלמידה. מגדירים את שכבת הגיל, מטרות תוכנית הלימודים, משך השיעור והאתגרים המרכזיים של התלמידים.',
+          items: ['• מסמך מטרות למידה ותוכנית לימודים', '• התאמה למכשירי הכיתה (מחשב / טאבלט)', '• הגדרת מדדי הצלחה למורה']
+        },
+        {
+          num: '02',
+          eyebrow: 'תוצרי שלב 02',
+          heading: 'פיתוח קונספט',
+          title: 'פיתוח קונספט ומכניקת משחק',
+          desc: 'הופכים תוכן מדעי לרעיון משחקי. מתרגמים מושגים מדעיים למכניקות משחק ברורות, אתגרים מדורגים ומשוב מיידי.',
+          items: ['• לופ משחקיות מרכזי (Core Loop)', '• תרחישי אתגרים ורמות קושי', '• אב-טיפוס אינטראקטיבי לבדיקה']
+        },
+        {
+          num: '03',
+          eyebrow: 'תוצרי שלב 03',
+          heading: 'עיצוב',
+          title: 'עיצוב עולם וממשק משתמש',
+          desc: 'יוצרים עולם חזותי וחוויית משתמש. בונים שפה חזותית נגישה, דמויות מדעיות, אנימציות ברורות וממשק מותאם לכיתה.',
+          items: ['• איורים, דמויות וסביבות 2.5D', '• ממשק RTL ברור ונגיש לתלמידים', '• בדיקות נוחות שימוש']
+        },
+        {
+          num: '04',
+          eyebrow: 'תוצרי שלב 04',
+          heading: 'פיתוח ובדיקות',
+          title: 'פיתוח, בדיקות והטמעה בכיתה',
+          desc: 'הופכים את הרעיון למשחק אינטראקטיבי. כותבים קוד נקי ומהיר, מוודאים נגישות מלאה ומכינים מדריך קצר למורה.',
+          items: ['• משחק דפדפן מהיר ללא צורך בהתקנה', '• בדיקות נגישות, מקלדת ומגע', '• מדריך הפעלה קצר לשיעור']
+        }
+      ];
+
+      const track = document.getElementById('process-track');
+      const sticky = document.getElementById('process-sticky');
+      const routePath = document.getElementById('frankie-route');
+      const frankie = document.getElementById('frankie-sprite');
+      const card = document.getElementById('process-card');
+      const pills = Array.from(document.querySelectorAll('.stage-pill'));
+      const objs = Array.from(document.querySelectorAll('.stage-object'));
+
+      if (track && sticky && routePath && frankie && card) {
+        const totalLen = routePath.getTotalLength();
+        let currentStage = -1;
+        let rafPending = false;
+
+        // Piecewise timeline: [pStart, pEnd, sStart, sEnd, stageIndex]
+        const segments = [
+          [0.00, 0.14, 0.00, 0.18, 0], // Travel to Stage 1
+          [0.14, 0.28, 0.18, 0.18, 0], // Hold Stage 1
+          [0.28, 0.42, 0.18, 0.45, 0], // Travel to Stage 2
+          [0.42, 0.56, 0.45, 0.45, 1], // Hold Stage 2
+          [0.56, 0.70, 0.45, 0.72, 1], // Travel to Stage 3
+          [0.70, 0.84, 0.72, 0.72, 2], // Hold Stage 3
+          [0.84, 0.92, 0.72, 0.94, 2], // Travel to Stage 4
+          [0.92, 1.00, 0.94, 0.94, 3]  // Hold Stage 4 (Treasure)
+        ];
+
+        function applyStage(idx) {
+          if (idx === currentStage) return;
+          currentStage = idx;
+          const d = stagesData[idx];
+          if (!d) return;
+
+          document.getElementById('stage-card-num').textContent = d.num;
+          document.getElementById('stage-detail-eyebrow').textContent = d.eyebrow;
+          document.getElementById('stage-card-heading').textContent = d.heading;
+          document.getElementById('stage-detail-title').textContent = d.title;
+          document.getElementById('stage-detail-desc').textContent = d.desc;
+          document.getElementById('stage-detail-list').innerHTML = d.items.map((item) => `<li>${item}</li>`).join('');
+
+          card.classList.remove('stage-card-enter');
+          void card.offsetWidth;
+          card.classList.add('stage-card-enter');
+
+          pills.forEach((p, i) => {
+            const active = i === idx;
+            p.classList.toggle('bg-amber-gold', active);
+            p.classList.toggle('text-deep-plum', active);
+            p.classList.toggle('bg-deep-plum', !active);
+            p.classList.toggle('border', !active);
+            p.classList.toggle('border-warm-sand/25', !active);
+            p.classList.toggle('text-warm-sand/75', !active);
+          });
+
+          objs.forEach((o, i) => {
+            o.classList.toggle('is-active', i === idx);
+          });
+        }
+
+        function updateJourney() {
+          rafPending = false;
+          const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (reducedMotion || window.innerHeight <= 620) return;
+
+          const rect = track.getBoundingClientRect();
+          const stickyTop = 88;
+          const scrollable = Math.max(1, track.offsetHeight - sticky.offsetHeight);
+          const rawProgress = (stickyTop - rect.top) / scrollable;
+          const progress = Math.max(0, Math.min(1, rawProgress));
+
+          let s = 0;
+          let stageIdx = 0;
+          for (let i = 0; i < segments.length; i++) {
+            const [p0, p1, s0, s1, st] = segments[i];
+            if (progress >= p0 && progress <= p1) {
+              const localT = p1 === p0 ? 0 : (progress - p0) / (p1 - p0);
+              s = s0 + (s1 - s0) * localT;
+              stageIdx = st;
+              break;
+            }
+          }
+
+          const pt = routePath.getPointAtLength(s * totalLen);
+          frankie.style.left = ((pt.x / 589) * 100).toFixed(3) + '%';
+          frankie.style.top = ((pt.y / 1007) * 100).toFixed(3) + '%';
+          applyStage(stageIdx);
+        }
+
+        function requestUpdate() {
+          if (!rafPending) {
+            rafPending = true;
+            window.requestAnimationFrame(updateJourney);
+          }
+        }
+
+        window.addEventListener('scroll', requestUpdate, { passive: true });
+        window.addEventListener('resize', requestUpdate, { passive: true });
+        updateJourney();
+      }
+    })();
+  </script>
+
+
+
+</body></html>

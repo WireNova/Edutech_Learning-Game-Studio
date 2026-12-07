@@ -1,0 +1,292 @@
+<!DOCTYPE html><html lang="he" dir="rtl" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>יצירת קשר — edutech Learning Game Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-plum': '#533946',
+        'warm-sand': '#E6D1B4',
+        'scientific-teal': '#2E9CA0',
+        'amber-gold': '#EFA00F',
+        'light-surface': '#E6D1B4',
+        'light-on-surface': '#533946',
+        'light-primary': '#EFA00F',
+        'light-on-primary': '#533946',
+        'light-secondary': '#533946',
+        'light-on-secondary': '#E6D1B4',
+        'dark-surface': '#533946',
+        'dark-on-surface': '#E6D1B4',
+        'dark-primary': '#EFA00F',
+        'dark-on-primary': '#533946',
+        'dark-secondary': '#E6D1B4',
+        'dark-on-secondary': '#533946',
+      },
+      borderRadius: {
+        'DEFAULT': '16px',
+        'input': '16px',
+        'card': '28px',
+        'media': '32px',
+        'banner': '36px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '8px',
+        'gutter-sm': '16px',
+        'gutter-md': '24px',
+        'gutter-lg': '32px',
+        'gutter-xl': '48px',
+        'section-sm': '64px',
+        'section-md': '96px',
+        'section-lg': '120px',
+        'page-margin': '240px',
+      },
+      fontFamily: {
+        'display': ['"Heebo"', 'sans-serif'],
+        'headline': ['"Heebo"', 'sans-serif'],
+        'eyebrow': ['"Heebo"', 'sans-serif'],
+        'body': ['"Heebo"', 'sans-serif'],
+        'label': ['"Heebo"', 'sans-serif'],
+        'watermark': ['"Heebo"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['84px', { lineHeight: '91px', letterSpacing: '-1.68px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.64px', fontWeight: '800' }],
+        'headline-lg': ['64px', { lineHeight: '72px', letterSpacing: '-0.96px', fontWeight: '800' }],
+        'headline-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.45px', fontWeight: '800' }],
+        'headline-md': ['48px', { lineHeight: '57px', letterSpacing: '-0.48px', fontWeight: '700' }],
+        'headline-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.28px', fontWeight: '700' }],
+        'headline-sm': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'eyebrow': ['18px', { lineHeight: '25px', letterSpacing: '0.72px', fontWeight: '500' }],
+        'body-lg': ['24px', { lineHeight: '37px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['18px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['17px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.14px', fontWeight: '400' }],
+        'watermark': ['220px', { lineHeight: '209px', letterSpacing: '13.2px', fontWeight: '900' }],
+        'watermark-mobile': ['32px', { lineHeight: '32px', letterSpacing: '1.92px', fontWeight: '900' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '380ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    @keyframes celebrateBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .mascot-celebrate { animation: celebrateBounce 0.7s ease-in-out 2; }
+    @media (prefers-reduced-motion: reduce) {
+      .mascot-celebrate { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-scientific-teal selection:text-deep-plum overflow-x-hidden">
+
+  <div class="min-h-[1024px] flex flex-col bg-light-surface dark:bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-50 w-full h-[88px] bg-light-secondary/95 dark:bg-dark-surface/90 backdrop-blur-xl border-b border-warm-sand/15">
+      <div class="max-w-[1440px] mx-auto h-full px-gutter-md lg:px-gutter-xl flex items-center justify-between gap-gutter-lg">
+        <nav aria-label="ניווט ראשי" class="flex items-center gap-gutter-lg overflow-x-auto">
+          <a href="index.html" class="py-2 font-label text-label-lg text-warm-sand/85 transition-colors duration-state-change ease-state-change hover:text-scientific-teal shrink-0">
+            <span data-design-text-token="label-lg">בית</span>
+          </a>
+          <a href="about.html" class="py-2 font-label text-label-lg text-warm-sand/85 transition-colors duration-state-change ease-state-change hover:text-scientific-teal shrink-0">
+            <span data-design-text-token="label-lg">אודות</span>
+          </a>
+          <a href="services.html" class="py-2 font-label text-label-lg text-warm-sand/85 transition-colors duration-state-change ease-state-change hover:text-scientific-teal shrink-0">
+            <span data-design-text-token="label-lg">השירותים שלנו</span>
+          </a>
+          <a href="team.html" class="py-2 font-label text-label-lg text-warm-sand/85 transition-colors duration-state-change ease-state-change hover:text-scientific-teal shrink-0">
+            <span data-design-text-token="label-lg">הכירו את הצוות</span>
+          </a>
+          <a href="projects.html" class="py-2 font-label text-label-lg text-warm-sand/85 transition-colors duration-state-change ease-state-change hover:text-scientific-teal shrink-0">
+            <span data-design-text-token="label-lg">פרויקטים</span>
+          </a>
+          <a href="#contact-section" class="relative py-2 font-label text-label-lg text-warm-sand transition-colors duration-state-change ease-state-change hover:text-scientific-teal shrink-0">
+            <span data-design-text-token="label-lg">יצירת קשר</span>
+            <span class="absolute bottom-0 right-0 left-0 h-1 rounded-full bg-amber-gold"></span>
+          </a>
+        </nav>
+
+        <a href="index.html" class="inline-flex items-center text-warm-sand shrink-0">
+          <img src="images/logo.svg" alt="edutech — LEARNING GAME STUDIO" class="h-[52px] w-auto block">
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 flex items-center">
+
+      <!-- Full Contact Section -->
+      <section id="contact-section" class="w-full max-w-[1920px] mx-auto min-h-[1080px] flex items-center py-12 bg-warm-sand">
+        <div class="max-w-[1440px] mx-auto w-full px-gutter-md lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+
+          <!-- RTL Right: Studio Info Card with Frankenstein Mascot (5 cols) -->
+          <div class="lg:col-span-5 rounded-banner bg-deep-plum backdrop-blur-xl border border-warm-sand/20 p-gutter-xl flex flex-col justify-between gap-gutter-lg shadow-[0_20px_50px_rgba(83,57,70,0.28)]">
+            <div class="flex flex-col gap-gutter-md">
+              <span class="font-eyebrow text-eyebrow text-amber-gold" data-design-text-token="eyebrow">יצירת קשר</span>
+              <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-warm-sand text-balance" data-design-text-token="headline-lg">
+                לכל משחק יש נקודת התחלה.
+              </h1>
+              <p class="font-body text-body-lg text-warm-sand/85 text-pretty" data-design-text-token="body-lg">
+                יש לכם רעיון למשחק? אתגר בכיתה? בואו נהפוך אותו לחוויית למידה.
+              </p>
+            </div>
+
+            <!-- Frankenstein Mascot Slot -->
+            <div class="flex items-center gap-gutter-md rounded-card bg-deep-plum border border-warm-sand/20 p-gutter-md">
+              <div id="contact-mascot" class="w-16 h-16 rounded-full border-2 border-amber-gold bg-deep-plum overflow-hidden shrink-0">
+                <img src="images/contact-frankie.png" alt="פרנקי" class="w-full h-full object-cover object-top block">
+              </div>
+              <p id="contact-mascot-note" class="font-body text-body-md text-warm-sand/90" data-design-text-token="body-md">
+                פרנקי והצוות מחכים לשמוע על הנושא המדעי הבא שלכם!
+              </p>
+            </div>
+
+            <div class="pt-gutter-lg border-t border-warm-sand/20 flex flex-col gap-gutter-sm">
+              <span class="font-headline text-headline-sm text-warm-sand" data-design-text-token="headline-sm">הסטודיו שלנו</span>
+              <p class="font-body text-body-md text-warm-sand/85" data-design-text-token="body-md">רחוב הארבעה 28, תל אביב</p>
+              <p class="font-body text-body-md text-warm-sand/85" data-design-text-token="body-md">hello@edutech.studio · 03-555-0192</p>
+            </div>
+          </div>
+
+          <!-- RTL Left: Contact Form Card (7 cols) -->
+          <div class="lg:col-span-7 rounded-banner bg-deep-plum border border-warm-sand/20 p-gutter-xl flex flex-col gap-gutter-lg shadow-[0_20px_50px_rgba(83,57,70,0.28)]">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-headline text-headline-md-mobile md:text-headline-md text-warm-sand" data-design-text-token="headline-md">
+                ספרו לנו על הרעיון שלכם
+              </h2>
+              
+            </div>
+
+            <form id="contact-form" class="flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-warm-sand">שם מלא</span>
+                  <input type="text" required placeholder="רועי כרמי" class="h-14 rounded-input bg-deep-plum border border-warm-sand/30 px-4 font-body text-body-md text-warm-sand placeholder:text-warm-sand/55 focus:border-2 focus:border-scientific-teal focus:ring-4 focus:ring-scientific-teal/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+                </label>
+
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-warm-sand">שם בית הספר / הארגון</span>
+                  <input type="text" required placeholder="תיכון למדעים" class="h-14 rounded-input bg-deep-plum border border-warm-sand/30 px-4 font-body text-body-md text-warm-sand placeholder:text-warm-sand/55 focus:border-2 focus:border-scientific-teal focus:ring-4 focus:ring-scientific-teal/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+                </label>
+
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-warm-sand">טלפון</span>
+                  <input type="tel" inputmode="tel" placeholder="050-0000000" class="h-14 rounded-input bg-deep-plum border border-warm-sand/30 px-4 font-body text-body-md text-warm-sand placeholder:text-warm-sand/55 focus:border-2 focus:border-scientific-teal focus:ring-4 focus:ring-scientific-teal/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+                </label>
+
+                <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-warm-sand">כתובת דוא״ל</span>
+                  <input type="email" required inputmode="email" placeholder="roi@school.edu.il" class="h-14 rounded-input bg-deep-plum border border-warm-sand/30 px-4 font-body text-body-md text-warm-sand placeholder:text-warm-sand/55 focus:border-2 focus:border-scientific-teal focus:ring-4 focus:ring-scientific-teal/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+                </label>
+              </div>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-warm-sand">מה תרצו לפתח איתנו?</span>
+                <textarea rows="4" required placeholder="ספרו לנו קצת על הפרויקט..." class="rounded-input bg-deep-plum border border-warm-sand/30 p-4 font-body text-body-md text-warm-sand placeholder:text-warm-sand/55 focus:border-2 focus:border-scientific-teal focus:ring-4 focus:ring-scientific-teal/20 focus:outline-none transition-colors duration-state-change ease-state-change"></textarea>
+              </label>
+
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="self-center inline-flex items-center justify-center rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-8 py-3.5 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-scientific-teal focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-scientific-teal/30">
+                <span data-design-text-token="label-lg">בואו נתחיל</span>
+              </button>
+
+              <p id="form-feedback" class="hidden font-body text-body-md text-amber-gold text-center" role="status" data-design-text-token="body-md">
+                תודה! הפנייה נקלטה (מצב הדגמה — לא נשלחה הודעה אמיתית). נחזור אליכם עם הצעה מסודרת בהקדם.
+              </p>
+            </form>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Global Footer -->
+    <footer class="w-full bg-deep-plum border-t border-warm-sand/15 py-gutter-xl">
+      <div class="max-w-[1440px] mx-auto px-gutter-md lg:px-gutter-xl grid grid-cols-1 md:grid-cols-[auto_1fr_auto] items-center gap-gutter-lg text-warm-sand">
+        <div class="flex justify-start">
+          <a href="index.html" class="inline-flex items-center shrink-0">
+            <img src="images/logo.svg" alt="edutech — LEARNING GAME STUDIO" class="h-[52px] w-auto block">
+          </a>
+        </div>
+        <div class="flex flex-col items-center text-center gap-gutter-xs">
+          <p class="font-body text-body-md text-warm-sand" data-design-text-token="body-md">סקרנות היא רק ההתחלה.</p>
+          <nav aria-label="ניווט תחתון" class="flex flex-wrap md:flex-nowrap md:whitespace-nowrap items-center justify-center gap-gutter-xs font-label text-label-sm text-warm-sand/85">
+            <a href="index.html" class="hover:text-scientific-teal transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">בית</a>
+            <span aria-hidden="true">·</span>
+            <a href="about.html" class="hover:text-scientific-teal transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">אודות</a>
+            <span aria-hidden="true">·</span>
+            <a href="services.html" class="hover:text-scientific-teal transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">השירותים שלנו</a>
+            <span aria-hidden="true">·</span>
+            <a href="team.html" class="hover:text-scientific-teal transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">הכירו את הצוות</a>
+            <span aria-hidden="true">·</span>
+            <a href="projects.html" class="hover:text-scientific-teal transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">פרויקטים</a>
+            <span aria-hidden="true">·</span>
+            <a href="contact.html" class="hover:text-scientific-teal transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">יצירת קשר</a>
+          </nav>
+          <span class="font-label text-label-sm text-warm-sand/80" data-design-text-token="label-sm">© 2026 edutech</span>
+        </div>
+        <div class="flex items-center justify-end gap-gutter-sm">
+          <a href="#instagram" aria-label="Instagram" class="inline-flex items-center justify-center w-7 h-7 transition-transform duration-state-change ease-state-change hover:scale-110">
+            <img src="images/icon-instagram.svg" alt="Instagram" class="w-7 h-7 object-contain block">
+          </a>
+          <a href="#facebook" aria-label="Facebook" class="inline-flex items-center justify-center w-7 h-7 transition-transform duration-state-change ease-state-change hover:scale-110">
+            <img src="images/icon-facebook.svg" alt="Facebook" class="w-7 h-7 object-contain block">
+          </a>
+          <a href="#linkedin" aria-label="LinkedIn" class="inline-flex items-center justify-center w-7 h-7 transition-transform duration-state-change ease-state-change hover:scale-110">
+            <img src="images/icon-linkedin.svg" alt="LinkedIn" class="w-7 h-7 object-contain block">
+          </a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('contact-form');
+      const feedback = document.getElementById('form-feedback');
+      const mascot = document.getElementById('contact-mascot');
+      const mouth = document.getElementById('contact-mascot-mouth');
+      const note = document.getElementById('contact-mascot-note');
+      if (form && feedback) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          feedback.classList.remove('hidden');
+          if (mascot) mascot.classList.add('mascot-celebrate');
+          if (mouth) mouth.setAttribute('d', 'M32 48 Q40 57 48 48');
+          if (note) note.textContent = 'איזה כיף! פרנקי מתרגש לקראת הפרויקט החדש שלכם.';
+          form.reset();
+        });
+      }
+    })();
+  </script>
+
+
+
+</body></html>

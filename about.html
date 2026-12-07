@@ -1,0 +1,505 @@
+<!DOCTYPE html><html lang="he" dir="rtl" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>אודות — edutech Learning Game Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-plum': '#533946',
+        'warm-sand': '#E6D1B4',
+        'scientific-teal': '#2E9CA0',
+        'amber-gold': '#EFA00F',
+        'light-surface': '#E6D1B4',
+        'light-on-surface': '#533946',
+        'light-primary': '#EFA00F',
+        'light-on-primary': '#533946',
+        'light-secondary': '#533946',
+        'light-on-secondary': '#E6D1B4',
+        'dark-surface': '#533946',
+        'dark-on-surface': '#E6D1B4',
+        'dark-primary': '#EFA00F',
+        'dark-on-primary': '#533946',
+        'dark-secondary': '#E6D1B4',
+        'dark-on-secondary': '#533946',
+      },
+      borderRadius: {
+        'DEFAULT': '16px',
+        'input': '16px',
+        'card': '28px',
+        'media': '32px',
+        'banner': '36px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '8px',
+        'gutter-sm': '16px',
+        'gutter-md': '24px',
+        'gutter-lg': '32px',
+        'gutter-xl': '48px',
+        'section-sm': '64px',
+        'section-md': '96px',
+        'section-lg': '120px',
+        'page-margin': '240px',
+      },
+      fontFamily: {
+        'display': ['"Heebo"', 'sans-serif'],
+        'headline': ['"Heebo"', 'sans-serif'],
+        'eyebrow': ['"Heebo"', 'sans-serif'],
+        'body': ['"Heebo"', 'sans-serif'],
+        'label': ['"Heebo"', 'sans-serif'],
+        'watermark': ['"Heebo"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['84px', { lineHeight: '91px', letterSpacing: '-1.68px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.64px', fontWeight: '800' }],
+        'headline-lg': ['64px', { lineHeight: '72px', letterSpacing: '-0.96px', fontWeight: '800' }],
+        'headline-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.45px', fontWeight: '800' }],
+        'headline-md': ['48px', { lineHeight: '57px', letterSpacing: '-0.48px', fontWeight: '700' }],
+        'headline-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.28px', fontWeight: '700' }],
+        'headline-sm': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'eyebrow': ['18px', { lineHeight: '25px', letterSpacing: '0.72px', fontWeight: '500' }],
+        'body-lg': ['24px', { lineHeight: '37px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['18px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['17px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.14px', fontWeight: '400' }],
+        'watermark': ['220px', { lineHeight: '209px', letterSpacing: '13.2px', fontWeight: '900' }],
+        'watermark-mobile': ['32px', { lineHeight: '32px', letterSpacing: '1.92px', fontWeight: '900' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '380ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    @keyframes pulseApple {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    @keyframes appleDrop {
+      0% { transform: translateY(0px); }
+      75% { transform: translateY(134px); }
+      88% { transform: translateY(122px); }
+      100% { transform: translateY(134px); }
+    }
+    .apple-pulse { transform-origin: 215px 104px; animation: pulseApple 1.8s ease-in-out infinite; }
+    .apple-dropping { animation: appleDrop 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @media (prefers-reduced-motion: reduce) {
+      .apple-pulse, .apple-dropping { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-scientific-teal selection:text-deep-plum overflow-x-hidden">
+
+  <div class="min-h-[1024px] flex flex-col bg-light-surface dark:bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-50 w-full h-[88px] bg-light-secondary/95 dark:bg-dark-surface/90 backdrop-blur-xl border-b border-warm-sand/15">
+      <div class="max-w-[1440px] mx-auto h-full px-gutter-md lg:px-gutter-xl flex items-center justify-between gap-gutter-lg">
+        <nav aria-label="ניווט ראשי" class="flex items-center gap-gutter-lg overflow-x-auto">
+          <a href="index.html" class="py-2 font-label text-label-lg text-warm-sand/85 transition-colors duration-state-change ease-state-change hover:text-scientific-teal shrink-0">
+            <span data-design-text-token="label-lg">בית</span>
+          </a>
+          <a href="#story" class="relative py-2 font-label text-label-lg text-warm-sand transition-colors duration-state-change ease-state-change hover:text-scientific-teal shrink-0">
+            <span data-design-text-token="label-lg">אודות</span>
+            <span class="absolute bottom-0 right-0 left-0 h-1 rounded-full bg-amber-gold"></span>
+          </a>
+          <a href="services.html" class="py-2 font-label text-label-lg text-warm-sand/85 transition-colors duration-state-change ease-state-change hover:text-scientific-teal shrink-0">
+            <span data-design-text-token="label-lg">השירותים שלנו</span>
+          </a>
+          <a href="team.html" class="py-2 font-label text-label-lg text-warm-sand/85 transition-colors duration-state-change ease-state-change hover:text-scientific-teal shrink-0">
+            <span data-design-text-token="label-lg">הכירו את הצוות</span>
+          </a>
+          <a href="projects.html" class="py-2 font-label text-label-lg text-warm-sand/85 transition-colors duration-state-change ease-state-change hover:text-scientific-teal shrink-0">
+            <span data-design-text-token="label-lg">פרויקטים</span>
+          </a>
+          <a href="contact.html" class="py-2 font-label text-label-lg text-warm-sand/85 transition-colors duration-state-change ease-state-change hover:text-scientific-teal shrink-0">
+            <span data-design-text-token="label-lg">יצירת קשר</span>
+          </a>
+        </nav>
+
+        <a href="index.html" class="inline-flex items-center text-warm-sand shrink-0">
+          <img src="images/logo.svg" alt="edutech — LEARNING GAME STUDIO" class="h-[52px] w-auto block">
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Section 1: Studio Story — Original Wireframe 2-Column Hero -->
+      <section id="story" class="w-full max-w-[1920px] mx-auto min-h-[1080px] flex items-center py-12 bg-deep-plum">
+        <div class="max-w-[1440px] mx-auto w-full px-gutter-md lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-xl">
+          <div class="lg:col-span-6 flex flex-col items-start gap-gutter-md text-right">
+            <span class="font-eyebrow text-eyebrow text-amber-gold" data-design-text-token="eyebrow">נעים להכיר, אנחנו edutech</span>
+            <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-warm-sand text-balance" data-design-text-token="headline-lg">
+              הכל התחיל בשאלה: מה אם ללמוד היה מרגש כמו לשחק?
+            </h1>
+            <p class="font-body text-body-lg text-warm-sand/85 max-w-xl text-pretty" data-design-text-token="body-lg">
+              אנחנו סטודיו בוטיק לפיתוח משחקי למידה בתחומי המדעים. מחברים בין פדגוגיה, עיצוב וטכנולוגיה כדי לעורר סקרנות ולעודד תלמידים לחקור את העולם סביבם.
+            </p>
+          </div>
+
+          <div class="lg:col-span-6 flex items-center justify-center">
+            <img src="images/about-newton-tree.png" alt="ניוטון תחת עץ התפוח — כל תגלית מתחילה בשאלה" class="w-full max-w-[580px] h-auto object-contain drop-shadow-[0_24px_48px_rgba(0,0,0,0.35)]">
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Vision -->
+      <section id="vision" class="w-full max-w-[1920px] mx-auto min-h-[1080px] flex items-center py-12 bg-deep-plum border-y border-warm-sand/15">
+        <div class="max-w-[1440px] mx-auto w-full px-gutter-md lg:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-xl">
+
+          <!-- RTL Right: Vision Animated GIF (7 cols) -->
+          <div class="lg:col-span-7 order-2 lg:order-1">
+            <div class="rounded-banner bg-deep-plum border border-warm-sand/25 p-gutter-md shadow-[0_20px_50px_rgba(83,57,70,0.4)]">
+              <img src="images/about-frankie-magnifier.png" alt="פרנקי חוקר ומגלה עם זכוכית מגדלת" class="w-full aspect-video rounded-media object-cover bg-deep-plum">
+            </div>
+          </div>
+
+          <!-- RTL Right: Vision Copy (5 cols) -->
+          <div class="lg:col-span-5 order-1 lg:order-2 flex flex-col items-start gap-gutter-md text-right">
+            <span class="font-eyebrow text-eyebrow text-amber-gold" data-design-text-token="eyebrow">החזון שלנו</span>
+            <h2 class="font-headline text-headline-md-mobile md:text-headline-md text-warm-sand text-balance" data-design-text-token="headline-md">
+              לגדל דור של מגלים.
+            </h2>
+            <p class="font-body text-body-lg text-warm-sand/85 max-w-xl text-pretty" data-design-text-token="body-lg">
+              למידה משמעותית מתחילה בסקרנות. אנחנו רוצים שתלמידים לא רק יקבלו תשובות, אלא ישאלו שאלות, יתנסו ויגלו בעצמם.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Section 3: Core Values & Team CTA -->
+      <section id="values" class="w-full max-w-[1920px] mx-auto min-h-[1080px] flex items-center py-24 bg-deep-plum text-warm-sand">
+        <div class="max-w-[1440px] mx-auto w-full px-gutter-md lg:px-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="flex flex-col items-center text-center gap-gutter-sm">
+            <span class="font-eyebrow text-eyebrow text-amber-gold" data-design-text-token="eyebrow">הבסיס לכל פרויקט · לחצו על כרטיסייה להרחבה</span>
+            <h2 class="font-headline text-headline-md-mobile md:text-headline-md text-warm-sand text-balance" data-design-text-token="headline-md">
+              הערכים שמניעים אותנו
+            </h2>
+          </div>
+
+          <div id="values-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-start">
+            <!-- 01 Curiosity -->
+            <button type="button" data-value-card="0" aria-expanded="false" class="value-card w-full bg-warm-sand/[0.08] backdrop-blur-xl rounded-card p-gutter-lg border border-warm-sand/20 flex flex-col items-center text-center gap-gutter-md transition-all duration-surface-enter ease-surface-enter hover:-translate-y-1.5 hover:border-scientific-teal shadow-[0_20px_50px_rgba(83,57,70,0.28)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-scientific-teal cursor-pointer">
+              <div class="w-32 h-32 mx-auto rounded-full bg-warm-sand p-3 flex items-center justify-center shrink-0">
+                <img src="images/about-value-curiosity.png" alt="סקרנות — טלסקופ" class="w-full h-full object-contain mix-blend-multiply">
+              </div>
+              <div class="flex flex-col items-center gap-gutter-xs min-h-[124px]">
+                <h3 class="font-headline text-headline-sm text-warm-sand" data-design-text-token="headline-sm">סקרנות</h3>
+                <p class="font-body text-body-md text-warm-sand/90" data-design-text-token="body-md">כל שאלה היא התחלה של תגלית.</p>
+              </div>
+              <div class="value-detail hidden w-full pt-gutter-sm border-t border-warm-sand/20 font-body text-body-md text-warm-sand/90">
+                אנחנו מעצבים מכניקות שמתגמלות תלמידים על ניסוי, טעייה ובדיקת השערות במקום שינון תשובות מוכנות.
+              </div>
+              <span class="value-chevron material-symbols-outlined text-body-lg text-amber-gold transition-transform duration-state-change ease-state-change" aria-hidden="true">expand_more</span>
+            </button>
+
+            <!-- 02 Creativity -->
+            <button type="button" data-value-card="1" aria-expanded="false" class="value-card w-full bg-warm-sand/[0.08] backdrop-blur-xl rounded-card p-gutter-lg border border-warm-sand/20 flex flex-col items-center text-center gap-gutter-md transition-all duration-surface-enter ease-surface-enter hover:-translate-y-1.5 hover:border-scientific-teal shadow-[0_20px_50px_rgba(83,57,70,0.28)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-scientific-teal cursor-pointer">
+              <div class="w-32 h-32 mx-auto rounded-full bg-warm-sand p-3 flex items-center justify-center shrink-0">
+                <img src="images/about-value-creativity.png" alt="יצירתיות — נורה" class="w-full h-full object-contain mix-blend-multiply">
+              </div>
+              <div class="flex flex-col items-center gap-gutter-xs min-h-[124px]">
+                <h3 class="font-headline text-headline-sm text-warm-sand" data-design-text-token="headline-sm">יצירתיות</h3>
+                <p class="font-body text-body-md text-warm-sand/90" data-design-text-token="body-md">תמיד יש יותר מדרך אחת ללמוד.</p>
+              </div>
+              <div class="value-detail hidden w-full pt-gutter-sm border-t border-warm-sand/20 font-body text-body-md text-warm-sand/90">
+                שילוב של עיצוב משחקי, סיפור חזותי וכלים מדעיים מאפשר לכל תלמיד למצוא את הדרך שלו להבין תופעות מורכבות.
+              </div>
+              <span class="value-chevron material-symbols-outlined text-body-lg text-amber-gold transition-transform duration-state-change ease-state-change" aria-hidden="true">expand_more</span>
+            </button>
+
+            <!-- 03 Meaningful Learning -->
+            <button type="button" data-value-card="2" aria-expanded="false" class="value-card w-full bg-warm-sand/[0.08] backdrop-blur-xl rounded-card p-gutter-lg border border-warm-sand/20 flex flex-col items-center text-center gap-gutter-md transition-all duration-surface-enter ease-surface-enter hover:-translate-y-1.5 hover:border-scientific-teal shadow-[0_20px_50px_rgba(83,57,70,0.28)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-scientific-teal cursor-pointer">
+              <div class="w-32 h-32 mx-auto rounded-full bg-warm-sand p-3 flex items-center justify-center shrink-0">
+                <img src="images/about-value-learning.png" alt="למידה משמעותית — ספרים" class="w-full h-full object-contain mix-blend-multiply">
+              </div>
+              <div class="flex flex-col items-center gap-gutter-xs min-h-[124px]">
+                <h3 class="font-headline text-headline-sm text-warm-sand" data-design-text-token="headline-sm">למידה משמעותית</h3>
+                <p class="font-body text-body-md text-warm-sand/90" data-design-text-token="body-md">מחברים את הידע לחיים.</p>
+              </div>
+              <div class="value-detail hidden w-full pt-gutter-sm border-t border-warm-sand/20 font-body text-body-md text-warm-sand/90">
+                כל משימה במשחק מקושרת לתופעה אמיתית — מהאקולוגיה של העיר ועד לכוחות הפיזיקליים בחלל.
+              </div>
+              <span class="value-chevron material-symbols-outlined text-body-lg text-amber-gold transition-transform duration-state-change ease-state-change" aria-hidden="true">expand_more</span>
+            </button>
+
+            <!-- 04 Innovation -->
+            <button type="button" data-value-card="3" aria-expanded="false" class="value-card w-full bg-warm-sand/[0.08] backdrop-blur-xl rounded-card p-gutter-lg border border-warm-sand/20 flex flex-col items-center text-center gap-gutter-md transition-all duration-surface-enter ease-surface-enter hover:-translate-y-1.5 hover:border-scientific-teal shadow-[0_20px_50px_rgba(83,57,70,0.28)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-scientific-teal cursor-pointer">
+              <div class="w-32 h-32 mx-auto rounded-full bg-warm-sand p-3 flex items-center justify-center shrink-0">
+                <img src="images/about-value-innovation.png" alt="חדשנות — רקטה" class="w-full h-full object-contain mix-blend-multiply">
+              </div>
+              <div class="flex flex-col items-center gap-gutter-xs min-h-[124px]">
+                <h3 class="font-headline text-headline-sm text-warm-sand" data-design-text-token="headline-sm">חדשנות</h3>
+                <p class="font-body text-body-md text-warm-sand/90" data-design-text-token="body-md">פותחים אפשרויות חדשות ללמידה באמצעות טכנולוגיה.</p>
+              </div>
+              <div class="value-detail hidden w-full pt-gutter-sm border-t border-warm-sand/20 font-body text-body-md text-warm-sand/90">
+                סימולציות אינטראקטיביות בדפדפן ובטאבלטים מאפשרות לכיתה שלמה להתנסות במעבדה דיגיטלית ללא ציוד יקר.
+              </div>
+              <span class="value-chevron material-symbols-outlined text-body-lg text-amber-gold transition-transform duration-state-change ease-state-change" aria-hidden="true">expand_more</span>
+            </button>
+          </div>
+
+          <!-- Team CTA Banner -->
+          <div class="rounded-banner bg-warm-sand text-deep-plum border border-deep-plum/15 py-8 px-gutter-xl flex flex-col items-center text-center gap-gutter-sm shadow-[0_20px_50px_rgba(83,57,70,0.28)]">
+            <h2 class="font-headline text-headline-md-mobile md:text-headline-md text-deep-plum" data-design-text-token="headline-md">
+              ארבעה אנשים. מטרה אחת.
+            </h2>
+            <p class="font-body text-body-lg text-deep-plum/90 max-w-none" data-design-text-token="body-lg">
+              ארבע נקודות מבט שונות שמתחברות כדי ליצור עולמות חדשים של למידה.
+            </p>
+            <a href="team.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="mt-1 inline-flex items-center justify-center rounded-full bg-amber-gold text-deep-plum px-9 py-3.5 font-label text-label-lg transition-all duration-state-change ease-state-change hover:bg-scientific-teal hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-scientific-teal/30">
+              <span data-design-text-token="label-lg">הכירו את הצוות</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Global Footer -->
+    <footer class="w-full bg-deep-plum border-t border-warm-sand/15 py-gutter-xl">
+      <div class="max-w-[1440px] mx-auto px-gutter-md lg:px-gutter-xl grid grid-cols-1 md:grid-cols-[auto_1fr_auto] items-center gap-gutter-lg text-warm-sand">
+        <div class="flex justify-start">
+          <a href="index.html" class="inline-flex items-center shrink-0">
+            <img src="images/logo.svg" alt="edutech — LEARNING GAME STUDIO" class="h-[52px] w-auto block">
+          </a>
+        </div>
+        <div class="flex flex-col items-center text-center gap-gutter-xs">
+          <p class="font-body text-body-md text-warm-sand" data-design-text-token="body-md">סקרנות היא רק ההתחלה.</p>
+          <nav aria-label="ניווט תחתון" class="flex flex-wrap md:flex-nowrap md:whitespace-nowrap items-center justify-center gap-gutter-xs font-label text-label-sm text-warm-sand/85">
+            <a href="index.html" class="hover:text-scientific-teal transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">בית</a>
+            <span aria-hidden="true">·</span>
+            <a href="about.html" class="hover:text-scientific-teal transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">אודות</a>
+            <span aria-hidden="true">·</span>
+            <a href="services.html" class="hover:text-scientific-teal transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">השירותים שלנו</a>
+            <span aria-hidden="true">·</span>
+            <a href="team.html" class="hover:text-scientific-teal transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">הכירו את הצוות</a>
+            <span aria-hidden="true">·</span>
+            <a href="projects.html" class="hover:text-scientific-teal transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">פרויקטים</a>
+            <span aria-hidden="true">·</span>
+            <a href="contact.html" class="hover:text-scientific-teal transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">יצירת קשר</a>
+          </nav>
+          <span class="font-label text-label-sm text-warm-sand/80" data-design-text-token="label-sm">© 2026 edutech</span>
+        </div>
+        <div class="flex items-center justify-end gap-gutter-sm">
+          <a href="#instagram" aria-label="Instagram" class="inline-flex items-center justify-center w-7 h-7 transition-transform duration-state-change ease-state-change hover:scale-110">
+            <img src="images/icon-instagram.svg" alt="Instagram" class="w-7 h-7 object-contain block">
+          </a>
+          <a href="#facebook" aria-label="Facebook" class="inline-flex items-center justify-center w-7 h-7 transition-transform duration-state-change ease-state-change hover:scale-110">
+            <img src="images/icon-facebook.svg" alt="Facebook" class="w-7 h-7 object-contain block">
+          </a>
+          <a href="#linkedin" aria-label="LinkedIn" class="inline-flex items-center justify-center w-7 h-7 transition-transform duration-state-change ease-state-change hover:scale-110">
+            <img src="images/icon-linkedin.svg" alt="LinkedIn" class="w-7 h-7 object-contain block">
+          </a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 1. Newton 3-State Story
+      const apple = document.getElementById('newton-apple');
+      const badge = document.getElementById('newton-state-badge');
+      const caption = document.getElementById('newton-caption');
+      const question = document.getElementById('newton-question');
+      const impact = document.getElementById('newton-impact');
+      const understanding = document.getElementById('newton-understanding');
+      const mouth = document.getElementById('newton-mouth');
+      const replayBtn = document.getElementById('newton-replay-btn');
+      let newtonPlayed = false;
+
+      function resetNewton() {
+        newtonPlayed = false;
+        if (apple) {
+          apple.classList.remove('apple-dropping');
+          apple.classList.add('apple-pulse');
+          apple.style.transform = '';
+        }
+        if (question) question.setAttribute('opacity', '1');
+        if (impact) impact.setAttribute('opacity', '0');
+        if (understanding) understanding.setAttribute('opacity', '0');
+        if (mouth) mouth.setAttribute('d', 'M25 38 Q30 40 35 38');
+        if (badge) badge.textContent = 'שלב 1: סקרנות — לחצו על התפוח';
+        if (caption) caption.textContent = 'לחצו על התפוח הזוהר כדי לגלות איך רגע אחד של סקרנות משנה את ההבנה.';
+        if (replayBtn) replayBtn.classList.add('hidden');
+      }
+
+      function playNewton() {
+        if (newtonPlayed) return;
+        newtonPlayed = true;
+        if (apple) {
+          apple.classList.remove('apple-pulse');
+          apple.classList.add('apple-dropping');
+          if (reducedMotion) apple.style.transform = 'translateY(134px)';
+        }
+        if (badge) badge.textContent = 'שלב 2: גילוי — מה קרה כאן?';
+        if (question) question.setAttribute('opacity', '0');
+        setTimeout(() => {
+          if (impact) impact.setAttribute('opacity', '1');
+          if (mouth) mouth.setAttribute('d', 'M26 39 A4 4 0 1 1 34 39 A4 4 0 1 1 26 39');
+        }, reducedMotion ? 0 : 750);
+        setTimeout(() => {
+          if (impact) impact.setAttribute('opacity', '0');
+          if (understanding) understanding.setAttribute('opacity', '1');
+          if (mouth) mouth.setAttribute('d', 'M24 37 Q30 43 36 37');
+          if (badge) badge.textContent = 'שלב 3: הבנה — כל תגלית מתחילה בשאלה';
+          if (caption) caption.textContent = 'כל תגלית מתחילה בשאלה. כך אנחנו הופכים רגעי פליאה למשחקי למידה.';
+          if (replayBtn) replayBtn.classList.remove('hidden');
+        }, reducedMotion ? 50 : 1500);
+      }
+
+      if (apple) {
+        apple.addEventListener('click', playNewton);
+        apple.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); playNewton(); }
+        });
+      }
+      if (replayBtn) replayBtn.addEventListener('click', resetNewton);
+
+      // 2. Retro CRT Computer & Cartridges
+      const cartridges = {
+        orbit: {
+          badge: 'תצוגה מקדימה אינטראקטיבית (קונספט) · אסטרונומיה',
+          title: 'ORBIT — מסע במערכת השמש',
+          desc: 'ניווט בין כוכבי הלכת, חישוב מסלולי כבידה ואיסוף דגימות חלל בזמן אמת.',
+          link: 'projects.html#orbit'
+        },
+        labx: {
+          badge: 'תצוגה מקדימה אינטראקטיבית (קונספט) · כימיה',
+          title: 'LAB X — כימיה צעירה',
+          desc: 'זיהוי חומרים, איזון תגובות כימיות ופענוח תעלומות מעבדה בטוחות לכיתה.',
+          link: 'projects.html#lab-x'
+        }
+      };
+
+      const slot = document.getElementById('cartridge-slot');
+      const slotLabel = document.getElementById('slot-label');
+      const crtBadge = document.getElementById('crt-badge');
+      const crtTitle = document.getElementById('crt-title');
+      const crtDesc = document.getElementById('crt-desc');
+      const crtLink = document.getElementById('crt-project-link');
+      const ejectBtn = document.getElementById('crt-eject-btn');
+      const powerBtn = document.getElementById('crt-power-btn');
+      const powerLed = document.getElementById('crt-power-led');
+      let crtOn = true;
+
+      function loadCartridge(key) {
+        const data = cartridges[key];
+        if (!data || !crtOn) return;
+        if (crtBadge) crtBadge.textContent = 'טוען סימולציה...';
+        if (crtTitle) crtTitle.textContent = 'מפעיל קלטת...';
+        if (crtDesc) crtDesc.textContent = 'אנא המתינו רגע קט';
+        if (slotLabel) slotLabel.textContent = `קלטת פעילה: ${key.toUpperCase()}`;
+        setTimeout(() => {
+          if (crtBadge) crtBadge.textContent = data.badge;
+          if (crtTitle) crtTitle.textContent = data.title;
+          if (crtDesc) crtDesc.textContent = data.desc;
+          if (crtLink) { crtLink.href = data.link; crtLink.classList.remove('hidden'); }
+          if (ejectBtn) ejectBtn.classList.remove('hidden');
+        }, reducedMotion ? 50 : 650);
+      }
+
+      function ejectCartridge() {
+        if (crtBadge) crtBadge.textContent = crtOn ? 'מצב המתנה' : 'המחשב כבוי';
+        if (crtTitle) crtTitle.textContent = crtOn ? 'בחרו משחק והכניסו אותו למחשב' : 'לחצו על כפתור ההפעלה';
+        if (crtDesc) crtDesc.textContent = crtOn ? 'גררו אחת מהקלטות לפתח הקלטת למטה, או לחצו עליה כדי להפעיל תצוגה מקדימה של הסימולציה.' : 'המחשב במצב המתנה.';
+        if (crtLink) crtLink.classList.add('hidden');
+        if (ejectBtn) ejectBtn.classList.add('hidden');
+        if (slotLabel) slotLabel.textContent = 'פתח לקלטת — גררו קלטת לכאן';
+      }
+
+      document.querySelectorAll('.cartridge-item').forEach((btn) => {
+        const key = btn.getAttribute('data-cartridge');
+        btn.addEventListener('click', () => loadCartridge(key));
+        btn.addEventListener('dragstart', (e) => {
+          e.dataTransfer.setData('text/plain', key);
+        });
+      });
+
+      if (slot) {
+        slot.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          slot.classList.add('bg-scientific-teal/25', 'border-scientific-teal');
+        });
+        slot.addEventListener('dragleave', () => {
+          slot.classList.remove('bg-scientific-teal/25', 'border-scientific-teal');
+        });
+        slot.addEventListener('drop', (e) => {
+          e.preventDefault();
+          slot.classList.remove('bg-scientific-teal/25', 'border-scientific-teal');
+          const key = e.dataTransfer.getData('text/plain');
+          if (key) loadCartridge(key);
+        });
+      }
+      if (ejectBtn) ejectBtn.addEventListener('click', ejectCartridge);
+      if (powerBtn) {
+        powerBtn.addEventListener('click', () => {
+          crtOn = !crtOn;
+          if (powerLed) {
+            powerLed.classList.toggle('bg-scientific-teal', crtOn);
+            powerLed.classList.toggle('bg-deep-plum/40', !crtOn);
+          }
+          ejectCartridge();
+        });
+      }
+
+      // 3. Interactive Core Values Accordion Cards
+      const valueCards = Array.from(document.querySelectorAll('.value-card'));
+      valueCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          const isExpanded = card.getAttribute('aria-expanded') === 'true';
+          valueCards.forEach((c) => {
+            c.setAttribute('aria-expanded', 'false');
+            c.classList.remove('border-2', 'border-amber-gold', 'shadow-[0_16px_36px_rgba(239,160,15,0.18)]');
+            c.classList.add('border', 'border-warm-sand/20');
+            const detail = c.querySelector('.value-detail');
+            if (detail) detail.classList.add('hidden');
+            const chevron = c.querySelector('.value-chevron');
+            if (chevron) chevron.classList.remove('rotate-180');
+          });
+          if (!isExpanded) {
+            card.setAttribute('aria-expanded', 'true');
+            card.classList.remove('border', 'border-warm-sand/20');
+            card.classList.add('border-2', 'border-amber-gold', 'shadow-[0_16px_36px_rgba(239,160,15,0.18)]');
+            const detail = card.querySelector('.value-detail');
+            if (detail) detail.classList.remove('hidden');
+            const chevron = card.querySelector('.value-chevron');
+            if (chevron) chevron.classList.add('rotate-180');
+          }
+        });
+      });
+    })();
+  </script>
+
+
+
+</body></html>
